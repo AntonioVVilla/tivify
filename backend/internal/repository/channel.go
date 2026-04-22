@@ -31,8 +31,9 @@ const maxFTSSearchLen = 200
 // sanitizeForSQL escapes characters that have special meaning inside single-quoted
 // PostgreSQL string literals so the result can be safely embedded in an
 // ORDER BY expression. It escapes:
-//   - single quote (') → '' (SQL standard escape)
+//   - single quote (') → ” (SQL standard escape)
 //   - backslash (\)   → \\ (needed when standard_conforming_strings is off)
+//
 // and drops NUL bytes and other control characters entirely.
 // Input is also truncated to maxFTSSearchLen to cap worst-case cost.
 func sanitizeForSQL(s string) string {

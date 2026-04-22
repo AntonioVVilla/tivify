@@ -27,7 +27,7 @@ jobs:
       matrix:
         include:
           - language: go
-            build-mode: manual
+            build-mode: autobuild
           - language: javascript-typescript
             build-mode: none
           - language: java-kotlin
@@ -41,8 +41,13 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
           queries: +security-extended,security-and-quality
+          # Restrict analysis to the subtree that matches each language so the
+          # Go autobuild finds the right go.mod and the Kotlin extractor finds
+          # the Android module. Leaving it empty confuses autobuild on
+          # monorepos.
+          source-root: ${{ matrix.language == 'go' && 'backend' || (matrix.language == 'java-kotlin' && 'android' || '.') }}
 
-      # ---- Go build ----
+      # ---- Go: autobuild handles `go build ./...` automatically ----
       - name: Set up Go
         if: matrix.language == 'go'
         uses: actions/setup-go@v5
@@ -50,11 +55,6 @@ jobs:
           go-version-file: backend/go.mod
           cache: true
           cache-dependency-path: backend/go.sum
-
-      - name: Build Go
-        if: matrix.language == 'go'
-        working-directory: backend
-        run: go build ./...
 
       # ---- Android / Kotlin build ----
       - name: Set up JDK 17

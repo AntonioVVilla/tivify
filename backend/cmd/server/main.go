@@ -174,9 +174,9 @@ func main() {
 	app := fiber.New(fiber.Config{
 		BodyLimit:    50 * 1024 * 1024, // 50MB default body limit (upload endpoints can override)
 		ServerHeader: "",
-		ReadTimeout:  30 * time.Second,  // 30s read timeout
-		WriteTimeout: 60 * time.Second,  // 60s write timeout
-		IdleTimeout:  30 * time.Second,  // 30s idle timeout
+		ReadTimeout:  30 * time.Second, // 30s read timeout
+		WriteTimeout: 60 * time.Second, // 60s write timeout
+		IdleTimeout:  30 * time.Second, // 30s idle timeout
 	})
 
 	// Configurar rutas

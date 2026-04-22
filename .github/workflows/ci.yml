@@ -220,9 +220,15 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build nginx image and run nginx -t
+        # `nginx -t` resolves upstream hostnames eagerly. Our upstreams
+        # (`backend`, `frontend`) only exist inside the compose network, so
+        # we inject fake hosts so the config validates without DNS noise.
         run: |
           docker build -t tivify-nginx-test -f nginx/Dockerfile nginx/
-          docker run --rm tivify-nginx-test nginx -t
+          docker run --rm \
+            --add-host backend:127.0.0.1 \
+            --add-host frontend:127.0.0.1 \
+            tivify-nginx-test nginx -t
 
   # ---------------------------------------------------------------------------
   # Docker — verify each Dockerfile builds cleanly (no push).

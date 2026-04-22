@@ -16,13 +16,13 @@ import (
 )
 
 type TranscoderService struct {
-	mediaRepo   LocalMediaRepositoryInterface
-	ffmpegPath  string
+	mediaRepo  LocalMediaRepositoryInterface
+	ffmpegPath string
 	// B19: ffprobePath for audio/video codec detection (exported for use in other services)
 	FFprobePath string
 	mediaPath   string
 	semaphore   chan struct{} // Limits concurrent transcoding jobs
-	hub         *ws.Hub      // WebSocket hub for real-time progress events (optional)
+	hub         *ws.Hub       // WebSocket hub for real-time progress events (optional)
 }
 
 const MaxConcurrentTranscodes = 4 // Limit to 4 concurrent transcoding jobs
